@@ -1,10 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Link } from 'react-router-dom';
 
 const Home = () => {
   const [email, setEmail] = useState('');
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    // Attempt to play the video once the component mounts
+    if (videoRef.current) {
+        // We set muted to true directly on the DOM element as well to ensure autoplay works on some strict browsers (like Safari iOS)
+        videoRef.current.defaultMuted = true;
+        videoRef.current.muted = true;
+        videoRef.current.play().catch(error => {
+            console.error("Video autoplay failed:", error);
+        });
+    }
+  }, []);
 
   const handleSubscribe = (e) => {
       e.preventDefault();
@@ -18,7 +31,15 @@ const Home = () => {
       {/* Background Video & Header */}
 
     <div className="banner">
-        <video src="/assets/files/bgvid.mp4" type="video/mp4" autoPlay muted loop playsInline></video>
+        <video 
+            ref={videoRef} 
+            src="/assets/files/bgvid.mp4" 
+            type="video/mp4" 
+            autoPlay={true} 
+            muted={true} 
+            loop={true} 
+            playsInline={true}
+        ></video>
         {/* Header */}
         
 
